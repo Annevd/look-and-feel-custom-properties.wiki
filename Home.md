@@ -1,5 +1,3 @@
-Welcome to the look-and-feel-custom-properties wiki!
-
 # Custom Properties
 
 Pas custom properties toe en breng structuur aan in een CSS file.

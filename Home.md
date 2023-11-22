@@ -108,6 +108,116 @@ Ook heb ik aan de hand van een media-query een darkmode ingesteld voor mensen di
   }
 ```
 
+### HTML & CSS Zoekbalk, text input en button
+```HTML
+<body>
+    <main>
+        <form class="search">
+            <i class="bx bx-search icon"></i>
+            <input type="text" placeholder="Zoek..">
+        </form>
+
+        <form class="input">
+            <label class="label" for="label">Label</label>
+            <input type="text" id="label" placeholder="placeholder">
+        </form>
+
+        <button>Button</button>
+    </main>
+</body>
+```
+```CSS
+/* Custom properties */
+
+:root {
+    /* Technisch */
+    --padding-01: 0.5rem 0.75rem;
+    --margin-label: 1rem;
+    --border-radius: 0.75rem;
+
+    /* Kleur */
+    --body-color: #e4e9f7;
+    --text-color:  #3a3b3c;
+
+    /* Font */
+    --font-size-standard: 1rem;
+}
+
+body {
+    background-color: var(--body-color);
+    color: var(--text-color);
+}
+
+/* Zoekbalk */
+
+form.search {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2.5rem;
+    max-width: 15rem;
+    padding: var(--padding-01);
+    border-radius: var(--border-radius);
+    background: white;
+}
+
+form.search i {
+    margin-right: var(--margin-label);
+    font-size: 1.25rem;
+}
+
+.search input {
+    font-size: var(--font-size-standard);
+    font-family: AvenirMedium, Arial;
+    outline: none;
+    border: none;
+}
+
+/* Text input */
+
+form.input {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2.5rem;
+}
+
+form.input input {
+    padding: var(--padding-01);
+    border-radius: var(--border-radius);
+    border: none;
+    outline: 0;
+    font-family: AvenirMedium, Arial;
+    font-size: var(--font-size-standard);
+}
+
+form.input label {
+    margin-right: var(--margin-label);
+    font-family:  Verdana, Arial, Helvetica, sans-serif;
+}
+
+/* Button */
+
+button {
+    padding: var(--padding-01);
+    border: none;
+    border-radius: var(--border-radius);
+    background: white;
+    font-family: AvenirMedium, Arial;
+    font-size: var(--font-size-standard);
+    color: var(--text-color);
+    box-shadow: 3px 3px 2px rgb(187, 187, 187);
+    cursor: pointer;
+}
+
+/* Als de gebruiker dark mode gebruikt: */
+
+@media screen and (prefers-color-scheme: dark) {
+    body {
+      --body-color: #18191a;
+      --text-color: #ccc;
+    }
+  }
+```
+
 ### Structuur in CSS
 
 Om mijn CSS structuur te geven maak ik gebruik van verschillende principes. Waar mogelijk gebruik ik altijd shorthand bij CSS properties. Daarnaast maak ik gebruik van classes met duidelijke classnames zoals ```.search``` voor bijvoorbeeld de zoekbalk.
@@ -115,7 +225,7 @@ Tot slot maak ik altijd gebruik van comments om dingen te verduidelijken en mijn
 
 De properties deel ik altijd in op categorie. Display properties zoals ```display:flex``` ```flex-direction:...``` zet ik bovenaan. Daarna volgen properties die te maken hebben met het box-model zoals margin, padding, etc. Vervolgens andere technische properties zoals borders, border-radius en tot slot kleuren, fonts, etc.
 
-* **Voorbeeld:**
+* **Voorbeeld uit mijn OBA website:**
 ```CSS
 .mode {
     display: flex;

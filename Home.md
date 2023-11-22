@@ -9,16 +9,12 @@ inhoud
 Voor deze opdracht over custom properties heb ik gekeken naar forms en buttons van de Living Styleguide van OBA. Dit omdat hier al duidelijke voorbeeldcode bij staat en ik weet dat deze elementen vaak voorkomen op mijn website. Ik kan hier custom properties gebruiken voor kleur, font-sizes, padding, margin, en border-radius.
 
 ## Ontwerpen
+Aan de hand van deze ontwerpen van de Living Styleguide ga ik o.a. een zoekbalk en andere elementen maken.
+Voor deze properties kan ik ook custom properties maken.
 
-Teken zo nodig een breakdown-schets om duidelijk te krijgen wat je gaat coderen. Teken de elementen die je gaat maken, maak aantekeningen voor de HTML, de CSS en welke Custom properties je gaat toepassen. Gebruik de Living Styleguide met code voorbeelden...
+![image](https://github.com/Annevd/look-and-feel-custom-properties/assets/144004647/eade2cf8-c399-4da0-b4c9-f6f50854f8ef)
 
 ## Bouwen
-
-
-Maak voor een aantal huisstijl elementen de HTML en CSS. Structureer de CSS met custom properties, pas een goede structuur toe en gebruik conventies zoals DRY, leesbaarheid van de code en naamgeving.
-
-
-Beschrijf in de wiki van de leertaak welke structuur jij toepast in jouw CSS bestand; leg de custom properties uit die je hebt gebruikt en welke principes je hebt toegpast om de CSS te structureren.
 
 Voor deze opdracht heb ik een zoekbalk, text input en een button uit de styleguide gemaakt.
 
@@ -100,6 +96,34 @@ button {
 }
 ```
 
-Ook heb ik aan de hand van een media-query een darkmode ingesteld voor mensen die een donkere modus aan hebben staan.
+Ook heb ik aan de hand van een media-query een darkmode ingesteld voor mensen die een donkere browser aan hebben staan.
 
-Hoe heb ik het gestructureerd?
+* **Voorbeeld dark mode met media query:**
+```CSS
+@media screen and (prefers-color-scheme: dark) {
+    body {
+      --body-color: #18191a;
+      --text-color: #ccc;
+    }
+  }
+```
+
+### Structuur in CSS
+
+Om mijn CSS structuur te geven maak ik gebruik van verschillende principes. Waar mogelijk gebruik ik altijd shorthand bij CSS properties. Daarnaast maak ik gebruik van classes met duidelijke classnames zoals ```.search``` voor bijvoorbeeld de zoekbalk.
+Tot slot maak ik altijd gebruik van comments om dingen te verduidelijken en mijn CSS te verdelen in categorieën zoals navigatie, zoekbalk, filters, etc.
+
+De properties deel ik altijd in op categorie. Display properties zoals ```display:flex``` ```flex-direction:...``` zet ik bovenaan. Daarna volgen properties die te maken hebben met het box-model zoals margin, padding, etc. Vervolgens andere technische properties zoals borders, border-radius en tot slot kleuren, fonts, etc.
+
+* **Voorbeeld:**
+```CSS
+.mode {
+    display: flex;
+    margin: 0.5rem;
+    padding: 0.75rem 0.5rem;
+    border-radius: var(--border-radius);
+    color: var(--text-color);
+    background-color: var(--primary-color-light);
+    transition: var(--tran-05);
+}
+```

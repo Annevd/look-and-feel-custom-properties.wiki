@@ -218,7 +218,8 @@ button {
 
 ### Structuur in CSS
 
-Om mijn CSS structuur te geven maak ik gebruik van verschillende principes. Waar mogelijk gebruik ik altijd shorthand bij CSS properties. Daarnaast maak ik gebruik van classes met duidelijke classnames zoals ```.search``` voor bijvoorbeeld de zoekbalk.
+Om mijn CSS structuur te geven maak ik gebruik van verschillende principes. Ik hou mij zoveel mogelijk aan DRY: Don't Repeat Yourself. 
+Waar mogelijk gebruik ik daarom altijd shorthand bij CSS properties en bij meerdere selectors met dezelfde properties zet ik de selectors naast elkaar. Daarnaast maak ik gebruik van classes met duidelijke classnames zoals ```.search``` voor bijvoorbeeld de zoekbalk.
 Tot slot maak ik altijd gebruik van comments om dingen te verduidelijken en mijn CSS te verdelen in categorieën zoals navigatie, zoekbalk, filters, etc.
 
 Ik orden mijn CSS op dezelfde volgorde als mijn HTML. Dus als eerst de header/navigatie, dan de titel, main, etc.
